@@ -1,0 +1,96 @@
+body {
+  font-family: system-ui, sans-serif;
+  max-width: 460px;
+  margin: 40px auto;
+  padding: 0 16px;
+}
+
+.intestazione {
+  text-align: center;
+}
+
+.benvenuto {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  color: #555;
+}
+
+/* Form, campi e bottoni */
+.form-task {
+  display: flex;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.campo {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+.bottone {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  background: #3b82f6;
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.bottone:hover {
+  background: #2563eb;
+}
+
+.bottone-secondario {
+  background: #ef4444;
+}
+
+.bottone-secondario:hover {
+  background: #dc2626;
+}
+
+/* Lista */
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  display: flex;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid #ddd;
+}
+
+li span {
+  flex: 1;
+  cursor: pointer;
+}
+
+.fatto {
+  text-decoration: line-through;
+  color: #999;
+}
+
+.bottone-elimina {
+  border: none;
+  background: none;
+  color: #ef4444;
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+
+/* Riepilogo */
+.riepilogo {
+  margin-top: 16px;
+  text-align: center;
+  color: #555;
+}
+
+.messaggio {
+  font-weight: bold;
+}
