@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import './App.css'
 
-/* ========== 1. COSTANTI E CARICAMENTO ========== */
+/*COSTANTI E CARICAMENTO*/
 const CHIAVE = 'todo-tasks'
 const CHIAVE_NOME = 'todo-nome'
 
@@ -19,7 +19,7 @@ function caricaStato() {
   }
 }
 
-/* ========== 2. COMPONENTE BENVENUTO (Es 7) ========== */
+/*Es 7) */
 function Benvenuto() {
   const [nome, setNome] = useState(() => localStorage.getItem(CHIAVE_NOME) || '')
   const [nomeInserito, setNomeInserito] = useState('')
@@ -48,18 +48,18 @@ function Benvenuto() {
   )
 }
 
-/* ========== 3. APP ========== */
+/* APP  */
 function App() {
-  // STATO: lo legge da localStorage solo al primo avvio
+  //legge da localStorage solo al primo avvio
   const [tasks, setTasks] = useState(caricaStato)
   const [testo, setTesto] = useState('')
 
-  // PERSISTENZA (Es 4): ogni volta che tasks cambia, salvo.
+  //Es 4
   useEffect(() => {
     localStorage.setItem(CHIAVE, JSON.stringify(tasks))
   }, [tasks])
 
-  /* ---------- AZIONI ---------- */
+  /*AZIONI*/
   function addTask(e) {
     e.preventDefault()
     const titolo = testo.trim()
@@ -87,7 +87,7 @@ function App() {
     setTasks(tasks.filter(task => !task.completed))
   }
 
-  /* ---------- VALORI DERIVATI (Es 2 e Es 8) ---------- */
+  /* VALORI DERIVATI (Es 2 e Es 8)*/
   const totali = tasks.length
   const completati = tasks.filter(task => task.completed).length
   const daFare = tasks.filter(task => !task.completed).length
@@ -101,7 +101,7 @@ function App() {
     messaggio = `Ti restano ${daFare} task su ${totali}, ce la fai!`
   }
 
-  /* ---------- VIEW ---------- */
+  /*VIEW*/
   return (
     <div className="app">
       <header className="intestazione">
@@ -149,7 +149,7 @@ function App() {
         </p>
         <p className="messaggio">{messaggio}</p>
 
-        {/* Es 9: il pulsante compare solo se c'è almeno un completato */}
+        {/* Es 9 */}
         {completati > 0 && (
           <button className="bottone bottone-secondario" onClick={deleteCompletati}>
             Elimina i completati ({completati})
